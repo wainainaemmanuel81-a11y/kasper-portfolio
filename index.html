@@ -1,0 +1,642 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kasper Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+    <nav>
+        <button id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">
+            ☰
+        </button>
+
+        <div id="navLinks">
+            <a href="#home" class="active">Home</a>
+            <a href="#about">About</a>
+            <a href="#projects">Projects</a>
+            <a href="#contact">Contact</a>
+        </div>
+
+        <button id="themeToggle" aria-label="Toggle theme">🌙</button>
+    </nav>
+
+    <!-- HOME -->
+    <section id="home" class="hero">
+
+        <!-- NEW SUPERHERO IMAGE -->
+     
+        <img
+            src="images/superhero.png"
+            alt="Kasper's superhero"
+            class="superhero-art"
+        >
+
+        <p class="intro">HELLO, WELCOME TO MY WORLD</p>
+
+        <h1>Hi, I'm <span>Kasper.</span></h1>
+
+        <p id="greeting"></p>
+
+        <h2>Future Software Developer</h2>
+
+        <p id="welcomeMessage"></p>
+
+        <button id="welcomeButton">Say Hello</button>
+        <button id="colorButton">Change Background</button>
+        <button id="changeText">Change Introduction</button>
+
+        <p>
+            I build websites, explore technology
+            and turn creative ideas into reality.
+        </p>
+
+        <a href="#projects" class="hero-button">
+            Explore My Projects
+        </a>
+
+<div class="power-meter">
+    <p>WEB ENERGY</p>
+    <div class="power-track">
+        <div id="powerFill"></div>
+    </div>
+</div>
+
+
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="reveal">
+
+        <h2>About Me</h2>
+
+        <div class="project-stats">
+            <div class="stat-card">
+                <h3 id="projectCount">0</h3>
+                <p>Projects Added</p>
+            </div>
+        </div>
+
+        <p>
+            My name is Kasper. I am an aspiring software developer
+            passionate about building websites and learning technology.
+        </p>
+
+        <p>
+            I enjoy solving problems, creating digital experiences
+            and improving my programming skills every day.
+        </p>
+
+        <p>
+            My goal is to become a professional software developer
+            and build useful applications that help people.
+        </p>
+
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" class="reveal">
+
+        <h2>My Projects</h2>
+
+        <div class="project-container">
+
+            <div class="project">
+                <h3>Kasper Portfolio</h3>
+                <p>
+                    A personal portfolio website built using
+                    HTML, CSS and JavaScript.
+                </p>
+                <a href="#contact" class="project-button">
+                    Contact Me
+                </a>
+            </div>
+
+            <div class="project">
+                <h3>Money Tracker</h3>
+                <p>
+                    A simple application designed to help
+                    users track their income and expenses.
+                </p>
+                <a href="#contact" class="project-button">
+                    Contact Me
+                </a>
+            </div>
+
+            <div class="project">
+                <h3>Business Website</h3>
+                <p>
+                    A responsive website designed to
+                    showcase a business and its services.
+                </p>
+                <a href="#contact" class="project-button">
+                    Contact Me
+                </a>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="reveal">
+
+        <h2>Contact Me</h2>
+
+        <p>Interested in working together?</p>
+
+        <form id="contactForm">
+
+            <label for="name">Your Name</label>
+            <input
+                type="text"
+                id="name"
+                placeholder="Enter your name"
+                required
+            >
+
+            <label for="email">Your Email</label>
+            <input
+                type="email"
+                id="email"
+                placeholder="Enter your email"
+                required
+            >
+
+            <label for="messageInput">Your Message</label>
+            <textarea
+                id="messageInput"
+                placeholder="Write your message"
+                maxlength="200"
+                required
+            ></textarea>
+
+            <p id="charCount">Characters: 0 / 200</p>
+
+            <button type="submit">Send Message</button>
+
+            <p id="formStatus"></p>
+
+        </form>
+
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+
+        <p>
+            © <span id="currentYear"></span>
+            Kasper. All Rights Reserved.
+        </p>
+
+        <p>Built with HTML, CSS and JavaScript.</p>
+
+    </footer>
+
+    <!-- BACK TO TOP -->
+    <button id="backToTop" title="Back to Top" aria-label="Back to top">
+        ↑
+    </button>
+
+    <!-- JAVASCRIPT -->
+    <script>
+      
+// =================================
+// KASPER PORTFOLIO JAVASCRIPT
+// =================================
+
+
+// NAVIGATION
+const menuToggle = document.getElementById("menuToggle");
+const navLinksContainer = document.getElementById("navLinks");
+const navLinks = document.querySelectorAll("#navLinks a");
+
+if (menuToggle && navLinksContainer) {
+    menuToggle.addEventListener("click", function() {
+        navLinksContainer.classList.toggle("show");
+
+        const isOpen = navLinksContainer.classList.contains("show");
+
+        menuToggle.setAttribute("aria-expanded", isOpen);
+        menuToggle.textContent = isOpen ? "✕" : "☰";
+    });
+
+    navLinks.forEach(function(link) {
+        link.addEventListener("click", function() {
+            navLinksContainer.classList.remove("show");
+            menuToggle.textContent = "☰";
+            menuToggle.setAttribute("aria-expanded", "false");
+        });
+    });
+}
+
+
+// CHARACTER COUNTER
+const messageInput = document.getElementById("messageInput");
+const charCount = document.getElementById("charCount");
+
+if (messageInput && charCount) {
+    messageInput.addEventListener("input", function() {
+        const count = messageInput.value.length;
+
+        charCount.textContent = "Characters: " + count + " / 200";
+
+        charCount.classList.toggle("warning", count >= 180);
+    });
+}
+
+
+// CONTACT FORM
+const contactForm = document.getElementById("contactForm");
+const formStatus = document.getElementById("formStatus");
+
+if (contactForm) {
+    contactForm.addEventListener("input", function() {
+        if (formStatus) formStatus.textContent = "";
+    });
+
+    contactForm.addEventListener("submit", function(event) {
+        event.preventDefault();
+
+        const name = document.getElementById("name").value.trim();
+        const email = document.getElementById("email").value.trim();
+        const message = messageInput.value.trim();
+
+        if (name === "" || email === "" || message === "") {
+            alert("Please fill in all fields.");
+        } else {
+            formStatus.textContent =
+                "Thank you, " + name + "! Your message has been received.";
+
+            contactForm.reset();
+
+            charCount.textContent = "Characters: 0 / 200";
+            charCount.classList.remove("warning");
+        }
+    });
+}
+
+
+// ACTIVE NAVIGATION
+const sections = document.querySelectorAll("section");
+
+function updateActiveNavigation() {
+    let current = "home";
+
+    sections.forEach(function(section) {
+        const sectionTop = section.offsetTop - 150;
+
+        if (window.scrollY >= sectionTop) {
+            current = section.id;
+        }
+    });
+
+    navLinks.forEach(function(link) {
+        link.classList.remove("active");
+
+        if (link.getAttribute("href") === "#" + current) {
+            link.classList.add("active");
+        }
+    });
+}
+
+window.addEventListener("scroll", updateActiveNavigation);
+window.addEventListener("load", updateActiveNavigation);
+
+
+// SCROLL REVEAL
+const revealSections = document.querySelectorAll(".reveal");
+
+if ("IntersectionObserver" in window) {
+    const revealObserver = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+            if (entry.isIntersecting) {
+                entry.target.classList.add("visible");
+                revealObserver.unobserve(entry.target);
+            }
+        });
+    }, {
+        threshold: 0.1
+    });
+
+    revealSections.forEach(function(section) {
+        revealObserver.observe(section);
+    });
+} else {
+    revealSections.forEach(function(section) {
+        section.classList.add("visible");
+    });
+}
+
+
+// DARK AND LIGHT MODE
+const themeToggle = document.getElementById("themeToggle");
+const savedTheme = localStorage.getItem("theme");
+
+if (themeToggle) {
+    if (savedTheme === "light") {
+        document.body.classList.add("light-mode");
+        themeToggle.textContent = "☀️";
+    } else {
+        document.body.classList.remove("light-mode");
+        themeToggle.textContent = "🌙";
+    }
+
+    themeToggle.addEventListener("click", function() {
+        document.body.classList.toggle("light-mode");
+
+        if (document.body.classList.contains("light-mode")) {
+            localStorage.setItem("theme", "light");
+            themeToggle.textContent = "☀️";
+        } else {
+            localStorage.setItem("theme", "dark");
+            themeToggle.textContent = "🌙";
+        }
+    });
+}
+
+
+// ANIMATED PROJECT COUNTER
+const projects = document.querySelectorAll(".project");
+const projectCount = document.getElementById("projectCount");
+
+if (projectCount) {
+    const totalProjects = projects.length;
+    let currentCount = 0;
+
+    const counter = setInterval(function() {
+        currentCount++;
+        projectCount.textContent = currentCount;
+
+        if (currentCount >= totalProjects) {
+            clearInterval(counter);
+        }
+    }, 500);
+}
+
+
+// COPYRIGHT YEAR
+const yearElement = document.getElementById("currentYear");
+
+if (yearElement) {
+    yearElement.textContent = new Date().getFullYear();
+}
+
+
+// AUTOMATIC GREETING
+const greetingText = document.getElementById("greeting");
+const currentHour = new Date().getHours();
+
+if (greetingText) {
+    if (currentHour < 12) {
+        greetingText.textContent =
+            "Good morning! Welcome to my world.";
+    } else if (currentHour < 18) {
+        greetingText.textContent =
+            "Good afternoon! Welcome to my world.";
+    } else {
+        greetingText.textContent =
+            "Good evening! Welcome to my world.";
+    }
+}
+
+
+// BACK TO TOP
+const backToTop = document.getElementById("backToTop");
+
+if (backToTop) {
+    window.addEventListener("scroll", function() {
+        backToTop.style.display =
+            window.scrollY > 300 ? "block" : "none";
+    });
+
+    backToTop.addEventListener("click", function() {
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+    });
+}
+
+
+// CHANGE INTRODUCTION
+const changeText = document.getElementById("changeText");
+
+if (changeText && greetingText) {
+    changeText.addEventListener("click", function() {
+        greetingText.textContent =
+            "Welcome to Kasper's creative world!";
+    });
+}
+
+
+// MONEY TRACKER CALCULATOR
+function calculateBalance(income, expenses) {
+    return income - expenses;
+}
+
+let myBalance = calculateBalance(5000, 2000);
+
+console.log("Your remaining balance is:", myBalance);
+
+
+function checkSpending(income, expenses) {
+    let balance = income - expenses;
+
+    if (balance > 0) {
+        return "You saved money!";
+    } else {
+        return "You overspent!";
+    }
+}
+
+
+function showBalance(income, expenses) {
+    let balance = income - expenses;
+
+    console.log("Your income is: KSh " + income);
+    console.log("Your expenses are: KSh " + expenses);
+    console.log("Your remaining balance is: KSh " + balance);
+}
+
+showBalance(10000, 6500);
+
+
+// SAY HELLO BUTTON
+const welcomeButton = document.getElementById("welcomeButton");
+
+if (welcomeButton) {
+    welcomeButton.addEventListener("click", function() {
+        document.getElementById("welcomeMessage").textContent =
+            "Welcome to Kasper's world! Keep building. Keep growing.";
+    });
+}
+
+
+// CHANGE BACKGROUND BUTTON
+const colorButton = document.getElementById("colorButton");
+
+if (colorButton) {
+    let isPurple = false;
+
+    colorButton.addEventListener("click", function() {
+        if (!isPurple) {
+            document.getElementById("home").style.backgroundColor = "purple";
+            isPurple = true;
+        } else {
+            document.getElementById("home").style.backgroundColor = "#111827";
+            isPurple = false;
+        }
+    });
+}
+
+
+// =================================
+// SUPERHERO INTERACTION
+// =================================
+
+const superhero = document.querySelector(".superhero-art");
+
+if (superhero) {
+
+    // GLOW ON HOVER
+    superhero.addEventListener("mouseenter", function() {
+        superhero.style.filter = "drop-shadow(0 0 35px #38bdf8)";
+    });
+
+    superhero.addEventListener("mouseleave", function() {
+        superhero.style.filter = "";
+    });
+
+
+    // JUMP AND SHOOT WEB
+   
+superhero.addEventListener("click", function(event) {
+const powerFill = document.getElementById("powerFill");
+
+let currentPower = Number(powerFill.dataset.power || 100);
+
+currentPower = Math.max(0, currentPower - 10);
+
+powerFill.dataset.power = currentPower;
+powerFill.style.width = currentPower + "%";
+
+// Create the landing energy ring
+const impactRing = document.createElement("div");
+
+impactRing.className = "landing-ring";
+
+// Find the superhero's position
+const impactPosition = superhero.getBoundingClientRect();
+
+// Position the ring beneath the superhero
+impactRing.style.position = "absolute";
+
+impactRing.style.left =
+    (impactPosition.left + window.scrollX +
+    impactPosition.width / 2 - 40) + "px";
+
+impactRing.style.top =
+    (impactPosition.bottom + window.scrollY - 15) + "px";
+
+// Display the ring
+document.body.appendChild(impactRing);
+
+// Remove it after the animation
+setTimeout(function() {
+    impactRing.remove();
+}, 550);
+
+    setTimeout(function() {
+    superhero.classList.add("landing");
+
+    setTimeout(function() {
+        superhero.classList.remove("landing");
+    }, 350);
+
+}, 600);
+
+    // Make the superhero jump
+    superhero.classList.add("jump");
+    superhero.classList.remove("double-jump");
+
+void superhero.offsetWidth;
+
+superhero.classList.add("double-jump");
+    superhero.style.filter = "drop-shadow(0 0 20px #a855f7)";
+
+setTimeout(function() {
+    superhero.style.filter = "";
+}, 400);
+
+    setTimeout(function() {
+        superhero.classList.remove("jump");
+    }, 300);
+
+    // Find the superhero's position
+    const heroPosition = superhero.getBoundingClientRect();
+
+    const startX = heroPosition.left + heroPosition.width / 2;
+    const startY = heroPosition.top + heroPosition.height / 2;
+
+    // Find where you clicked
+    const endX = event.clientX;
+    const endY = event.clientY;
+
+const impact = document.createElement("div");
+
+impact.className = "web-impact";
+
+impact.style.left = (endX - 12) + "px";
+impact.style.top = (endY - 12) + "px";
+
+document.body.appendChild(impact);
+
+setTimeout(function() {
+    impact.remove();
+}, 400);
+
+
+    // Calculate the web's direction and length
+    const distance = Math.hypot(endX - startX, endY - startY);
+    const angle = Math.atan2(endY - startY, endX - startX);
+
+    // Create the web
+    const web = document.createElement("div");
+    web.className = "web-projectile";
+
+    web.style.left = startX + "px";
+    web.style.top = startY + "px";
+    web.style.width = distance + "px";
+    web.style.transform = `rotate(${angle}rad) scaleX(0)`;
+
+    document.body.appendChild(web);
+
+    // Shoot the web!
+    requestAnimationFrame(function() {
+        web.style.transition = "transform 0.35s ease-out";
+        web.style.transform = `rotate(${angle}rad) scaleX(1)`;
+    });
+
+    setTimeout(function() {
+    web.style.transition = "opacity 0.4s ease";
+    web.style.opacity = "0";
+
+    setTimeout(function() {
+        web.remove();
+    }, 400);
+
+}, 500);
+
+});
+}
+    </script>
+
+</body>
+</html>
